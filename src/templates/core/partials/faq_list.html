@@ -1,0 +1,9 @@
+<div class="faq-container">
+  {% for faq in items %}
+  <div class="faq-item">
+    <h3>{{ faq.question }}</h3>
+    <div class="faq-content"><div>{{ faq.answer|linebreaks }}</div></div>
+    <i class="faq-toggle bi bi-chevron-left"></i>
+  </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,44 @@
+{% extends "core/page_base.html" %}
+{% block section %}
+<section id="support" class="support section">
+  <div class="container">
+    <div class="row gy-5 gx-lg-5">
+      <div class="col-lg-8">
+        <div class="help-categories">
+          <div class="section-heading"><h3>چطور می‌توانیم کمک کنیم؟</h3></div>
+          <div class="category-grid">
+            <a href="{% url 'core:shipping' %}" class="category-card"><div class="icon"><i class="bi bi-truck"></i></div><h4>ارسال</h4><p>شیوه‌ها و زمان ارسال</p></a>
+            <a href="{% url 'core:payment_methods' %}" class="category-card"><div class="icon"><i class="bi bi-credit-card"></i></div><h4>پرداخت</h4><p>روش پرداخت سفارش</p></a>
+            <a href="{% url 'core:return_policy' %}" class="category-card"><div class="icon"><i class="bi bi-arrow-repeat"></i></div><h4>بازگشت کالا</h4><p>شرایط و مراحل بازگشت</p></a>
+            <a href="{% url 'accounts:profile' %}" class="category-card"><div class="icon"><i class="bi bi-person-circle"></i></div><h4>حساب کاربری</h4><p>اطلاعات و آدرس‌های شما</p></a>
+          </div>
+        </div>
+        {% if page.content %}{{ page.safe_content }}{% endif %}
+        {% if faqs %}
+        <div class="faq-section">
+          <div class="section-heading"><h3>پرسش‌های متداول</h3></div>
+          {% for faq in faqs %}
+          <details class="border rounded-3 p-3 mb-2">
+            <summary class="fw-bold">{{ faq.question }}</summary>
+            <div class="mt-2">{{ faq.answer|linebreaks }}</div>
+          </details>
+          {% endfor %}
+          <a href="{% url 'core:faq' %}">همهٔ پرسش‌ها</a>
+        </div>
+        {% endif %}
+      </div>
+      <div class="col-lg-4">
+        <div class="support-sidebar">
+          <div class="contact-support">
+            <h4>تماس با پشتیبانی</h4>
+            {% if shop.phone %}<p><i class="bi bi-telephone me-2"></i><bdi dir="ltr">{{ shop.phone }}</bdi></p>{% endif %}
+            {% if shop.email %}<p><i class="bi bi-envelope me-2"></i><bdi dir="ltr">{{ shop.email }}</bdi></p>{% endif %}
+            {% if shop.working_hours %}<p><i class="bi bi-clock me-2"></i>{{ shop.working_hours|linebreaksbr }}</p>{% endif %}
+            <a class="btn btn-primary" href="{% url 'core:contact' %}">ارسال پیام</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

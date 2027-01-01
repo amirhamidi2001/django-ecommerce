@@ -1,0 +1,22 @@
+{% with current=request.resolver_match.url_name %}
+<div class="col-lg-3 profile-sidebar collapse d-lg-block" id="profileSidebar">
+  <div class="profile-header">
+    <div class="profile-avatar"><span>{{ user.first_name|default:user.email|slice:":1" }}</span></div>
+    <div class="profile-info"><h4>{{ user.get_full_name|default:user.email }}</h4></div>
+  </div>
+  <div class="profile-nav">
+    <ul class="nav flex-column">
+        <li class="nav-item"><a class="nav-link{% if current == "profile" %} active{% endif %}" href="{% url 'accounts:profile' %}"><i class="bi bi-person"></i><span>اطلاعات شخصی</span></a></li>
+        <li class="nav-item"><a class="nav-link{% if current == "address_list" or current == "address_add" or current == "address_edit" or current == "address_delete" %} active{% endif %}" href="{% url 'accounts:address_list' %}"><i class="bi bi-geo-alt"></i><span>آدرس‌ها</span></a></li>
+        <li class="nav-item"><a class="nav-link{% if current == "password_change" %} active{% endif %}" href="{% url 'accounts:password_change' %}"><i class="bi bi-key"></i><span>تغییر رمز عبور</span></a></li>
+        <li class="nav-item"><a class="nav-link{% if current == "orders" %} active{% endif %}" href="{% url 'accounts:orders' %}"><i class="bi bi-box-seam"></i><span>سفارش‌ها</span></a></li>
+        <li class="nav-item"><a class="nav-link{% if current == "wishlist" %} active{% endif %}" href="{% url 'accounts:wishlist' %}"><i class="bi bi-heart"></i><span>علاقه‌مندی‌ها</span></a></li>
+        <li class="nav-item"><a class="nav-link{% if current == "reviews" %} active{% endif %}" href="{% url 'accounts:reviews' %}"><i class="bi bi-star"></i><span>نظرات من</span></a></li>
+    </ul>
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="nav-link logout w-100 border-0 bg-transparent"><i class="bi bi-box-arrow-right"></i><span>خروج</span></button>
+    </form>
+  </div>
+</div>
+{% endwith %}

@@ -1,0 +1,22 @@
+{% if field.widget_type == "checkbox" %}
+<div class="form-check">
+  {{ field }}
+  <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+</div>
+{% elif field.widget_type == "radioselect" %}
+<fieldset>
+  <legend class="form-label fs-6">{{ field.label }}</legend>
+  {% for radio in field %}
+  <div class="form-check form-check-inline">
+    {{ radio.tag }} <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+  </div>
+  {% endfor %}
+  {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+</fieldset>
+{% else %}
+<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+{{ field }}
+{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+{% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}
+{% endif %}

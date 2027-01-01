@@ -1,0 +1,41 @@
+/* تغییرات دستی پروژه. main.rtl.css تولیدی است و نباید ویرایش شود. */
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/vazirmatn/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --default-font: "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --heading-font: "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --nav-font: "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --bs-font-sans-serif: var(--default-font);
+  --bs-body-font-family: var(--default-font);
+}
+
+/* فاصلهٔ بین حروف اتصال نویسه‌های فارسی را می‌شکند */
+body * {
+  letter-spacing: normal !important;
+}
+
+/* rtlcss خود گلیف آیکون را برعکس نمی‌کند: chevron-right -> chevron-left */
+.navmenu .products-megamenu-1 .megamenu-content .category-grid .category-column ul li a:before {
+  content: "\f284";
+}
+
+.footer .footer-main .footer-links li:before {
+  content: "←";
+}
+
+/* دکمه‌ها بیرون از بخش ورود هم به رنگ قالب */
+.btn-primary {
+  --bs-btn-bg: var(--accent-color);
+  --bs-btn-border-color: var(--accent-color);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--accent-color), black 15%);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--accent-color), black 15%);
+  --bs-btn-active-bg: color-mix(in srgb, var(--accent-color), black 20%);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--accent-color), black 20%);
+}

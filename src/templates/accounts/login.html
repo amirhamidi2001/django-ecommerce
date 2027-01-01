@@ -1,0 +1,25 @@
+{% extends "accounts/auth_base.html" %}
+{% block heading %}ورود{% endblock %}
+{% block crumb %}ورود{% endblock %}
+{% block box %}
+<div class="login-header text-center">
+  <h2>ورود</h2>
+  <p>خوش آمدید! ایمیل و رمز عبور خود را وارد کنید.</p>
+</div>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "accounts/_errors.html" %}
+  <div class="mb-4">{% include "accounts/_field.html" with field=form.username %}</div>
+  <div class="mb-3">
+    {% include "accounts/_field.html" with field=form.password %}
+    <a href="{% url 'accounts:password_reset' %}" class="forgot-link">رمز عبور را فراموش کرده‌اید؟</a>
+  </div>
+  <div class="mb-4">{% include "accounts/_field.html" with field=form.remember %}</div>
+  <div class="d-grid mb-4"><button type="submit" class="btn btn-primary">ورود</button></div>
+  <div class="signup-link text-center">
+    <span>حساب ندارید؟</span>
+    <a href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">ثبت‌نام کنید</a>
+  </div>
+</form>
+{% endblock %}

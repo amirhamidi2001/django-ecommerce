@@ -1,0 +1,9 @@
+{# در مرحلهٔ catalog با متغیر categories وصل می‌شود #}
+<section id="category-cards" class="category-cards section light-background">
+  <div class="container section-title"><h2>دسته‌بندی‌ها</h2></div>
+  <div class="container"><div class="row g-4">
+    {% for category in categories %}
+    <div class="col-6 col-lg-3"><div class="category-card"><h3>{{ category }}</h3></div></div>
+    {% endfor %}
+  </div></div>
+</section>

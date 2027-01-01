@@ -1,0 +1,5 @@
+{% if page and page.content %}
+{{ page.safe_content }}
+{% else %}
+<p class="text-center text-muted">محتوای این صفحه به‌زودی منتشر می‌شود.</p>
+{% endif %}

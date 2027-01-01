@@ -1,0 +1,90 @@
+<footer id="footer" class="footer light-background">
+  <div class="footer-main">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-widget footer-about">
+            <a href="{% url 'core:home' %}" class="logo"><span class="sitename">{{ shop.store_name }}</span></a>
+            {% if shop.footer_text %}<p>{{ shop.footer_text }}</p>{% endif %}
+            {% if shop.instagram or shop.telegram or shop.whatsapp %}
+            <div class="social-links mt-4">
+              <h5>همراه ما باشید</h5>
+              <div class="social-icons">
+                {% if shop.instagram %}<a href="{{ shop.instagram }}" aria-label="اینستاگرام"><i class="bi bi-instagram"></i></a>{% endif %}
+                {% if shop.telegram %}<a href="{{ shop.telegram }}" aria-label="تلگرام"><i class="bi bi-telegram"></i></a>{% endif %}
+                {% if shop.whatsapp %}<a href="{{ shop.whatsapp }}" aria-label="واتساپ"><i class="bi bi-whatsapp"></i></a>{% endif %}
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <div class="footer-widget">
+            <h4>فروشگاه</h4>
+            <ul class="footer-links">
+              <li><a href="#">محصولات</a></li>
+              <li><a href="#">برندها</a></li>
+              <li><a href="#">تازه‌ها</a></li>
+              <li><a href="#">پرفروش‌ها</a></li>
+              <li><a href="#">وبلاگ</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <div class="footer-widget">
+            <h4>راهنما</h4>
+            <ul class="footer-links">
+              <li><a href="{% url 'core:support' %}">مرکز راهنما</a></li>
+              <li><a href="#">پیگیری سفارش</a></li>
+              <li><a href="{% url 'core:payment_methods' %}">شیوه‌های پرداخت</a></li>
+              <li><a href="{% url 'core:faq' %}">پرسش‌های متداول</a></li>
+              <li><a href="{% url 'core:about' %}">درباره ما</a></li>
+              <li><a href="{% url 'core:shipping' %}">شیوه‌های ارسال</a></li>
+              <li><a href="{% url 'core:return_policy' %}">بازگشت کالا</a></li>
+              <li><a href="{% url 'core:contact' %}">تماس با ما</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-widget">
+            <h4>اطلاعات تماس</h4>
+            <div class="footer-contact">
+              {% if shop.address %}<div class="contact-item"><i class="bi bi-geo-alt"></i><span>{{ shop.address|linebreaksbr }}</span></div>{% endif %}
+              {% if shop.phone %}<div class="contact-item"><i class="bi bi-telephone"></i><span><bdi dir="ltr">{{ shop.phone }}</bdi></span></div>{% endif %}
+              {% if shop.email %}<div class="contact-item"><i class="bi bi-envelope"></i><span>{{ shop.email }}</span></div>{% endif %}
+              {% if shop.working_hours %}<div class="contact-item"><i class="bi bi-clock"></i><span>{{ shop.working_hours|linebreaksbr }}</span></div>{% endif %}
+              <div class="contact-item"><i class="bi bi-chat-dots"></i><span><a href="{% url 'core:contact' %}">ارسال پیام</a></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row gy-3 align-items-center">
+        <div class="col-lg-6 col-md-12">
+          <div class="copyright">
+            <p>© تمامی حقوق برای <strong class="sitename">{{ shop.store_name }}</strong> محفوظ است.</p>
+          </div>
+          <div class="credits mt-1">
+            <!-- All the links in the footer should remain intact. -->
+            <!-- You can delete the links only if you've purchased the pro version. -->
+            <!-- Licensing information: https://bootstrapmade.com/license/ -->
+            طراحی قالب: <a href="https://bootstrapmade.com/">BootstrapMade</a> و <a href="https://inboxforms.com">Inbox Forms</a>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-12">
+          <div class="legal-links d-flex justify-content-lg-end justify-content-center">
+            <a href="{% url 'core:terms' %}">قوانین و مقررات</a>
+            <a href="{% url 'core:privacy' %}">حریم خصوصی</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

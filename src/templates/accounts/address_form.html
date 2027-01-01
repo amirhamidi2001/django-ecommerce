@@ -1,0 +1,26 @@
+{% extends "accounts/panel_base.html" %}
+{% block heading %}{% if object %}ویرایش آدرس{% else %}آدرس جدید{% endif %}{% endblock %}
+{% block panel %}
+<div class="tab-header"><h2>{% if object %}ویرایش آدرس{% else %}آدرس جدید{% endif %}</h2></div>
+<div class="personal-info-form">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "accounts/_errors.html" %}
+    <div class="row">
+      <div class="col-md-6 mb-3">{% include "accounts/_field.html" with field=form.recipient_name %}</div>
+      <div class="col-md-6 mb-3">{% include "accounts/_field.html" with field=form.recipient_mobile %}</div>
+      <div class="col-md-6 mb-3">{% include "accounts/_field.html" with field=form.province %}</div>
+      <div class="col-md-6 mb-3">{% include "accounts/_field.html" with field=form.city %}</div>
+      <div class="col-12 mb-3">{% include "accounts/_field.html" with field=form.street %}</div>
+      <div class="col-md-3 mb-3">{% include "accounts/_field.html" with field=form.plaque %}</div>
+      <div class="col-md-3 mb-3">{% include "accounts/_field.html" with field=form.unit %}</div>
+      <div class="col-md-6 mb-3">{% include "accounts/_field.html" with field=form.postal_code %}</div>
+    </div>
+    <div class="mb-3">{% include "accounts/_field.html" with field=form.is_default %}</div>
+    <div class="d-flex justify-content-end gap-2">
+      <a class="btn btn-outline-secondary" href="{% url 'accounts:address_list' %}">انصراف</a>
+      <button type="submit" class="btn btn-save btn-primary">ذخیره</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

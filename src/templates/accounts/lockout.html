@@ -1,0 +1,10 @@
+{% extends "accounts/auth_base.html" %}
+{% block heading %}ورود موقتاً مسدود شد{% endblock %}
+{% block crumb %}ورود موقتاً مسدود شد{% endblock %}
+{% block box %}
+<div class="login-header text-center">
+  <h2>ورود موقتاً مسدود شد</h2>
+  <p>تلاش‌های ناموفق زیاد بوده است. چند دقیقه بعد دوباره امتحان کنید.</p>
+</div>
+<div class="d-grid"><a class="btn btn-primary" href="{% url 'accounts:password_reset' %}">بازیابی رمز عبور</a></div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}تماس با ما | {{ shop.store_name }}{% endblock %}
+{% block content %}
+{% include "core/partials/page_title.html" with heading="تماس با ما" %}
+<section id="contact-2" class="contact-2 section">
+  <div class="container">
+    {% for message in messages %}<div class="alert alert-success" role="alert">{{ message }}</div>{% endfor %}
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        {% if shop.address %}<div class="info-item d-flex"><i class="bi bi-geo-alt flex-shrink-0"></i><div><h3>نشانی</h3><p>{{ shop.address|linebreaksbr }}</p></div></div>{% endif %}
+        {% if shop.phone %}<div class="info-item d-flex"><i class="bi bi-telephone flex-shrink-0"></i><div><h3>تلفن</h3><p><bdi dir="ltr">{{ shop.phone }}</bdi></p></div></div>{% endif %}
+        {% if shop.email %}<div class="info-item d-flex"><i class="bi bi-envelope flex-shrink-0"></i><div><h3>ایمیل</h3><p><bdi dir="ltr">{{ shop.email }}</bdi></p></div></div>{% endif %}
+        {% if shop.working_hours %}<div class="info-item d-flex"><i class="bi bi-clock flex-shrink-0"></i><div><h3>ساعت کاری</h3><p>{{ shop.working_hours|linebreaksbr }}</p></div></div>{% endif %}
+        {% if not shop.address and not shop.phone and not shop.email %}<p class="text-muted">از فرم تماس برای ما پیام بفرستید.</p>{% endif %}
+      </div>
+      <div class="col-lg-8">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% for error in form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endfor %}
+          <div class="visually-hidden" aria-hidden="true">{{ form.website }}</div>
+          <div class="row gy-3">
+            {% for field in form.visible_fields %}{% if field.name != "website" %}
+            <div class="{% if field.name == 'name' or field.name == 'email' %}col-md-6{% else %}col-12{% endif %}">
+              <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            {% endif %}{% endfor %}
+            <div class="col-12 text-center"><button type="submit" class="btn btn-primary">ارسال پیام</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

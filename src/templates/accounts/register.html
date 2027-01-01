@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}ثبت‌نام | {{ shop.store_name }}{% endblock %}
+{% block content %}
+{% include "accounts/_page_title.html" with heading="ثبت‌نام" %}
+<section class="register section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="registration-form-wrapper">
+          <div class="section-header mb-4 text-center">
+            <h2>ساخت حساب کاربری</h2>
+          </div>
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% include "accounts/_errors.html" %}
+            <div class="row">
+              <div class="col-md-6 mb-3">{% include "accounts/_field.html" with field=form.first_name %}</div>
+              <div class="col-md-6 mb-3">{% include "accounts/_field.html" with field=form.last_name %}</div>
+            </div>
+            <div class="mb-3">{% include "accounts/_field.html" with field=form.email %}</div>
+            <div class="mb-3">{% include "accounts/_field.html" with field=form.password1 %}</div>
+            <div class="mb-3">{% include "accounts/_field.html" with field=form.password2 %}</div>
+            <div class="mb-4">{% include "accounts/_field.html" with field=form.accept_terms %}
+              <small><a href="{% url 'core:terms' %}" target="_blank">قوانین و مقررات</a> · <a href="{% url 'core:privacy' %}" target="_blank">حریم خصوصی</a></small></div>
+            <button type="submit" class="btn btn-primary w-100 mb-4">ثبت‌نام</button>
+            <p class="text-center mb-0">قبلاً ثبت‌نام کرده‌اید؟ <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">وارد شوید</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

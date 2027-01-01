@@ -1,0 +1,40 @@
+{% load static %}
+<section class="ecommerce-hero-2 hero section" id="hero">
+  <div class="container">
+    {% if hero_banners %}
+    <div class="hero-slider swiper init-swiper">
+      <script type="application/json" class="swiper-config">
+        {"loop": {% if hero_banners|length > 1 %}true{% else %}false{% endif %}, "speed": 800, "autoplay": {"delay": 5000}, "effect": "fade", "fadeEffect": {"crossFade": true},
+         "navigation": {"nextEl": ".swiper-button-next", "prevEl": ".swiper-button-prev"}}
+      </script>
+      <div class="swiper-wrapper">
+        {% for banner in hero_banners %}
+        <div class="swiper-slide slide-new">
+          <div class="row align-items-center">
+            <div class="col-lg-6 content-col">
+              <div class="slide-content">
+                <h1>{{ banner.title }}</h1>
+                {% if banner.subtitle %}<p>{{ banner.subtitle }}</p>{% endif %}
+                {% if banner.link %}<div class="slide-cta"><a href="{{ banner.link }}" class="btn btn-shop">{{ banner.button_text|default:"مشاهده" }} <i class="bi bi-arrow-left"></i></a></div>{% endif %}
+              </div>
+            </div>
+            <div class="col-lg-6 image-col text-center">
+              <img class="img-fluid rounded-4" src="{% if banner.image %}{{ banner.image.url }}{% else %}{% static 'img/placeholder.svg' %}{% endif %}" alt="{{ banner.title }}">
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% if hero_banners|length > 1 %}
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <h1>به {{ shop.store_name }} خوش آمدید</h1>
+      <p class="mb-0">فروشگاه لوازم آرایشی و بهداشتی</p>
+    </div>
+    {% endif %}
+  </div>
+</section>

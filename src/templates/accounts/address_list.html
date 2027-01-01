@@ -1,0 +1,44 @@
+{% extends "accounts/panel_base.html" %}
+{% block heading %}آدرس‌ها{% endblock %}
+{% block panel %}
+<div class="tab-header">
+  <h2>آدرس‌های من</h2>
+  <a class="btn btn-add-address btn-primary" href="{% url 'accounts:address_add' %}"><i class="bi bi-plus-lg"></i> افزودن آدرس</a>
+</div>
+<div class="addresses-list">
+  <div class="row">
+    {% for address in addresses %}
+    <div class="col-lg-6 mb-4">
+      <div class="address-item">
+        <div class="address-header">
+          <h5>{{ address.recipient_name }}</h5>
+          <div class="address-actions">
+            <a class="btn-edit-address btn btn-sm" href="{% url 'accounts:address_edit' address.pk %}" aria-label="ویرایش"><i class="bi bi-pencil"></i></a>
+            <a class="btn-delete-address btn btn-sm" href="{% url 'accounts:address_delete' address.pk %}" aria-label="حذف"><i class="bi bi-trash"></i></a>
+          </div>
+        </div>
+        <div class="address-content">
+          <p>
+            {{ address.province }}، {{ address.city }}<br>
+            {{ address.street }}<br>
+            پلاک {{ address.plaque }}{% if address.unit %}، واحد {{ address.unit }}{% endif %}<br>
+            کد پستی: <bdi dir="ltr">{{ address.postal_code }}</bdi><br>
+            موبایل: <bdi dir="ltr">{{ address.recipient_mobile }}</bdi>
+          </p>
+        </div>
+        {% if address.is_default %}
+        <div class="default-badge">پیش‌فرض</div>
+        {% else %}
+        <form method="post" action="{% url 'accounts:address_default' address.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-make-default btn-outline-secondary">انتخاب به‌عنوان پیش‌فرض</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12"><p class="text-muted">موردی ندارید.</p></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

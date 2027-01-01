@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}صفحه پیدا نشد | {{ shop.store_name }}{% endblock %}
+{% block content %}
+<section id="error-404" class="error-404 section">
+  <div class="container">
+    <div class="row g-0 align-items-center">
+      <div class="col-lg-6">
+        <div class="error-content text-center text-lg-start">
+          <span class="error-badge">خطای ۴۰۴</span>
+          <h1 class="error-title mt-4">صفحه پیدا نشد</h1>
+          <p class="error-text mt-3">صفحه‌ای که دنبالش هستید وجود ندارد یا جابه‌جا شده است.</p>
+          <div class="error-actions mt-4 d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+            <a href="{% url 'core:home' %}" class="btn btn-solid">بازگشت به خانه</a>
+            <a href="{% url 'core:support' %}" class="btn btn-outline">پشتیبانی</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="error-illustration text-center">
+          <div class="illustration-container"><div class="planet"><i class="bi bi-search"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

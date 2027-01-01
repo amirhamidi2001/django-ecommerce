@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}پرسش‌های متداول | {{ shop.store_name }}{% endblock %}
+{% block content %}
+{% include "core/partials/page_title.html" with heading="پرسش‌های متداول" %}
+<section class="faq-9 faq section" id="faq">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4">
+        <h2 class="faq-title">سؤالی دارید؟</h2>
+        <p class="faq-description">پاسخ خود را پیدا نکردید؟ <a href="{% url 'core:contact' %}">با ما تماس بگیرید</a>.</p>
+      </div>
+      <div class="col-lg-8">
+        {% regroup faqs by category as groups %}
+        {% for group in groups %}
+        <h4 class="mt-4 mb-3">{{ group.grouper }}</h4>
+        {% include "core/partials/faq_list.html" with items=group.list %}
+        {% empty %}
+        <p class="text-muted">هنوز پرسشی ثبت نشده است.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

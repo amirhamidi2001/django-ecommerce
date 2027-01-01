@@ -1,0 +1,11 @@
+{% extends "accounts/panel_base.html" %}
+{% block heading %}حذف آدرس{% endblock %}
+{% block panel %}
+<div class="tab-header"><h2>حذف آدرس</h2></div>
+<p>آدرس «{{ object }}» حذف شود؟</p>
+<form method="post" class="d-flex gap-2">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">بله، حذف شود</button>
+  <a class="btn btn-outline-secondary" href="{% url 'accounts:address_list' %}">انصراف</a>
+</form>
+{% endblock %}
